@@ -1,0 +1,9 @@
+[
+  {"question":"What is cloud computing?","answer":"Cloud computing provides computing resources such as servers, storage and databases over the internet."},
+  {"question":"What is data redundancy?","answer":"Data redundancy means storing the same data more than once. It can waste storage and create inconsistent copies."},
+  {"question":"How can duplicate data be prevented?","answer":"Validate incoming records, normalize identifying fields, and enforce a unique key or fingerprint in the database."},
+  {"question":"What is a chatbot?","answer":"A chatbot is a software application that interacts with people through text or speech."},
+  {"question":"What is a retrieval-based chatbot?","answer":"A retrieval-based chatbot selects a prepared response from a knowledge base using a matching or ranking method."},
+  {"question":"How do I contact support?","answer":"You can contact the support team by email at support@example.com."},
+  {"question":"What are the project requirements?","answer":"Install Python 3.10 or newer, install the packages in requirements.txt, and run app.py."}
+]

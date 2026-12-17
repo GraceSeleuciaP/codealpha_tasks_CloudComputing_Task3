@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval-Based Chatbot</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:760px;margin:35px auto;padding:0 16px;color:#202733}
+h1{color:#174a7e}#chat{border:1px solid #ccd4dd;border-radius:8px;padding:16px;min-height:260px}
+.msg{padding:10px;margin:8px 0;border-radius:7px;background:#eef3f8}
+.user{background:#e2f2e8}.meta{font-size:12px;color:#5b6570}
+form{display:flex;gap:8px;margin-top:12px}input{flex:1;padding:12px;font:inherit}
+button{padding:12px 18px;background:#174a7e;color:white;border:0;border-radius:6px}
+</style></head>
+<body>
+<h1>Retrieval-Based Chatbot</h1>
+<p>Ask a question about the topics in the knowledge base.</p>
+<div id="chat" aria-live="polite"><div class="msg">Hello! Ask me a question and I'll search my knowledge base.</div></div>
+<form id="form"><input id="message" placeholder="Type your question…" required><button>Send</button></form>
+<script>
+const chat = document.querySelector("#chat");
+function addMessage(text, cls, meta=""){
+  const div=document.createElement("div"); div.className="msg "+cls; div.textContent=text;
+  if(meta){const small=document.createElement("div");small.className="meta";small.textContent=meta;div.append(small);}
+  chat.append(div); chat.scrollTop=chat.scrollHeight;
+}
+document.querySelector("#form").addEventListener("submit", async e=>{
+  e.preventDefault(); const input=document.querySelector("#message");
+  const message=input.value.trim(); if(!message)return;
+  addMessage("You: "+message,"user"); input.value="";
+  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
+  const data=await response.json();
+  addMessage("Bot: "+(data.answer||data.error),"bot",
+    data.matched_question ? `Matched: ${data.matched_question} | lexical score: ${data.score}` : "");
+});
+</script></body></html>
